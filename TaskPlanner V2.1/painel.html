@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskPlanner – Painel</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <nav class="navbar navbar-dark navbar-tp px-3">
+    <span class="navbar-brand fw-bold">TaskPlanner</span>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <span id="badge-sequencia" class="badge rounded-pill badge-sequencia" title="Dias seguidos com tarefas concluídas"></span>
+      <span id="nome-usuario" class="text-white d-none d-sm-inline"></span>
+      <button id="btn-sair" type="button" class="btn btn-outline-light btn-sm">Sair</button>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <!-- Abas -->
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-tarefas" data-bs-toggle="tab" data-bs-target="#aba-tarefas" type="button" role="tab" aria-controls="aba-tarefas" aria-selected="true">Tarefas</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-categorias" data-bs-toggle="tab" data-bs-target="#aba-categorias" type="button" role="tab" aria-controls="aba-categorias" aria-selected="false">Categorias</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-estatisticas" data-bs-toggle="tab" data-bs-target="#aba-estatisticas" type="button" role="tab" aria-controls="aba-estatisticas" aria-selected="false">Estatísticas</button>
+      </li>
+    </ul>
+
+    <div class="tab-content pt-4">
+
+      <!-- Aba Tarefas -->
+      <section class="tab-pane fade show active" id="aba-tarefas" role="tabpanel" aria-labelledby="tab-tarefas">
+        <div class="row g-4">
+
+          <div class="col-lg-4">
+            <form id="form-tarefa" class="card card-body shadow-sm" novalidate>
+              <h2 id="titulo-form-tarefa" class="h5 mb-3">Nova tarefa</h2>
+              <input type="hidden" id="tarefa-id">
+              <div class="mb-3">
+                <label for="tarefa-titulo" class="form-label">Título</label>
+                <input id="tarefa-titulo" type="text" class="form-control" maxlength="80" required>
+                <div class="invalid-feedback">Informe o título da tarefa.</div>
+              </div>
+              <div class="mb-3">
+                <label for="tarefa-descricao" class="form-label">Descrição <span class="text-secondary">(opcional)</span></label>
+                <textarea id="tarefa-descricao" class="form-control" rows="2" maxlength="300"></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="tarefa-categoria" class="form-label">Categoria</label>
+                <select id="tarefa-categoria" class="form-select"></select>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label for="tarefa-prioridade" class="form-label">Prioridade</label>
+                  <select id="tarefa-prioridade" class="form-select">
+                    <option value="normal">Normal</option>
+                    <option value="alta">Alta</option>
+                    <option value="urgente">Urgente</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="tarefa-prazo" class="form-label">Prazo</label>
+                  <input id="tarefa-prazo" type="date" class="form-control" required>
+                  <div class="invalid-feedback">Informe o prazo.</div>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button id="btn-salvar-tarefa" type="submit" class="btn btn-primary flex-grow-1">Adicionar tarefa</button>
+                <button id="btn-cancelar-tarefa" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+              <div>
+                <label for="filtro-categoria" class="form-label mb-1">Filtrar por categoria</label>
+                <select id="filtro-categoria" class="form-select"></select>
+              </div>
+              <p id="contador-tarefas" class="text-secondary mb-0" aria-live="polite"></p>
+            </div>
+
+            <h2 class="h6 text-uppercase text-secondary">Pendentes</h2>
+            <ul id="lista-tarefas" class="list-group mb-4"></ul>
+
+            <h2 class="h6 text-uppercase text-secondary">Concluídas</h2>
+            <ul id="lista-concluidas" class="list-group"></ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Aba Categorias -->
+      <section class="tab-pane fade" id="aba-categorias" role="tabpanel" aria-labelledby="tab-categorias">
+        <div class="row g-4">
+
+          <div class="col-lg-4">
+            <form id="form-categoria" class="card card-body shadow-sm" novalidate>
+              <h2 id="titulo-form-categoria" class="h5 mb-3">Nova categoria</h2>
+              <input type="hidden" id="categoria-id">
+              <div class="mb-3">
+                <label for="categoria-nome" class="form-label">Nome</label>
+                <input id="categoria-nome" type="text" class="form-control" maxlength="30" required>
+                <div id="categoria-nome-erro" class="invalid-feedback">Informe o nome da categoria.</div>
+              </div>
+              <div class="mb-3">
+                <label for="categoria-cor" class="form-label">Cor</label>
+                <input id="categoria-cor" type="color" class="form-control form-control-color" value="#6885C3">
+              </div>
+              <div class="d-flex gap-2">
+                <button id="btn-salvar-categoria" type="submit" class="btn btn-primary flex-grow-1">Adicionar categoria</button>
+                <button id="btn-cancelar-categoria" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-lg-8">
+            <ul id="lista-categorias" class="list-group"></ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Aba Estatísticas -->
+      <section class="tab-pane fade" id="aba-estatisticas" role="tabpanel" aria-labelledby="tab-estatisticas">
+        <div id="cards-estatisticas" class="row g-3 mb-4"></div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card card-body shadow-sm h-100">
+              <h2 class="h5">Progresso por categoria</h2>
+              <div id="progresso-categorias"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card card-body shadow-sm h-100">
+              <h2 class="h5">Sequência</h2>
+              <div id="sequencia-detalhe"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/categorias.js"></script>
+  <script src="js/tarefas.js"></script>
+  <script src="js/estatisticas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
